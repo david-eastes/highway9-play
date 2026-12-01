@@ -112,9 +112,21 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":59201944,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":59203996,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
+// Highway 9: pick up a new version on the first reopen.
+window.__h9started = false;
+if ('serviceWorker' in navigator) {
+	const hadController = !!navigator.serviceWorker.controller;
+	navigator.serviceWorker.addEventListener('controllerchange', () => {
+		if (hadController && !window.__h9started && !sessionStorage.getItem('h9reloaded')) {
+			sessionStorage.setItem('h9reloaded', '1');
+			window.location.reload();
+		}
+	});
+	navigator.serviceWorker.getRegistration().then((r) => { if (r) { r.update(); } }).catch(() => {});
+}
 
 (function () {
 	const statusOverlay = document.getElementById('status');
@@ -211,6 +223,7 @@ const engine = new Engine(GODOT_CONFIG);
 				}
 			},
 		}).then(() => {
+			window.__h9started = true;
 			setStatusMode('hidden');
 		}, displayFailureNotice);
 	}
