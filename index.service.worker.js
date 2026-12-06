@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796577175|2280248';
+const CACHE_VERSION = '1796578523|2413794';
 /** @type {string} */
 const CACHE_PREFIX = 'Highway 9-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
